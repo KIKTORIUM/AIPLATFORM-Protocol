@@ -1,0 +1,76 @@
+{
+  "subject": "polaris.ai",
+  "anchor": "3c3a8decd04944f210121148dbdb2645cf40559f29894ba86ef58e8d88645376",
+  "cases": [
+    {
+      "id": "a",
+      "height": 130,
+      "hash": "2b125711c537f1833e2737a3622a5f61ecf7d69d46cdd96a3ea121094f099ade",
+      "state": "c611074ec95f0489a781c41fb2d5a041d72f0f37a920f55bb5c5685d04b4548c",
+      "owner": "302a300506032b6570032100a6a28b81c7d00f9b716312cc6a51e89ec752d559858427e950b61f1be943d4b2",
+      "revision": 0,
+      "accepted": 3,
+      "refused": 0
+    },
+    {
+      "id": "b",
+      "height": 132,
+      "hash": "422c1248c1451ece8f42c0b94d1ed528c037385928a2c852a8382be6e67a511a",
+      "state": "35db4a618bc55c3c17b7bf81ba35879520518c3dd84169f6a4a077a3ca69a919",
+      "owner": "302a300506032b6570032100b7ad437caf4ed779cb438585ad8fe4bcaf422c20efd2c369279b0716fec354a1",
+      "revision": 0,
+      "accepted": 3,
+      "refused": 0
+    },
+    {
+      "id": "denied",
+      "height": 133,
+      "hash": "7aade429d23366fb276783dd7a71bc85d33ce4b25e2e6b824f1bda247977a0c9",
+      "state": "f359caf73c42cd2eb3e8d7b3b1318295226f91a63316cbadd4625ad5ca3b85ce",
+      "owner": "302a300506032b6570032100b7ad437caf4ed779cb438585ad8fe4bcaf422c20efd2c369279b0716fec354a1",
+      "revision": 0,
+      "accepted": 3,
+      "refused": 1
+    },
+    {
+      "id": "acquired",
+      "height": 134,
+      "hash": "5a5230dcc2ebdbda908005ed73b491ceb22f8114cd434557053c3bb609867ed7",
+      "state": "9b1223c34dd38e1110352353e7c71ba15744ec023ff90fe7bcf78f654a317f43",
+      "owner": "302a300506032b6570032100a6a28b81c7d00f9b716312cc6a51e89ec752d559858427e950b61f1be943d4b2",
+      "revision": 1,
+      "accepted": 4,
+      "refused": 1
+    },
+    {
+      "id": "displaced",
+      "height": 136,
+      "hash": "693d4cf6c7cd02bf30c1650ea065250c59a4682e6a15a31e05fbad6a9999fe38",
+      "state": "7acd8a4bba5428442f5d91ffc7d03d55e00cfafe0d246d6f86e437f0864eef18",
+      "owner": "302a300506032b6570032100b7ad437caf4ed779cb438585ad8fe4bcaf422c20efd2c369279b0716fec354a1",
+      "revision": 0,
+      "accepted": 3,
+      "refused": 1
+    },
+    {
+      "id": "returned",
+      "height": 137,
+      "hash": "3a522c751e2b196135f79177e98ff59daacc6936fcb1de2cb186eba3c9f90945",
+      "state": "dd790f0ad4aa931c5090853364990d85b906a3304883bd6e28333a59567117a9",
+      "owner": "302a300506032b6570032100a6a28b81c7d00f9b716312cc6a51e89ec752d559858427e950b61f1be943d4b2",
+      "revision": 1,
+      "accepted": 4,
+      "refused": 1
+    },
+    {
+      "id": "final",
+      "height": 138,
+      "hash": "189898c521b3b5e9cc8e657413c049d16872a8bc7d4a632fd7bfa4cbe19cd66f",
+      "state": "92bd08d19df5e2e2bb4797f4a88db6cf6633c02b82ee896c1b22671f24786cb5",
+      "owner": "302a300506032b6570032100b7ad437caf4ed779cb438585ad8fe4bcaf422c20efd2c369279b0716fec354a1",
+      "revision": 2,
+      "accepted": 5,
+      "refused": 1
+    }
+  ]
+}

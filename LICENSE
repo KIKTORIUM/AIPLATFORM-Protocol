@@ -1,0 +1,45 @@
+AIPLATFORM Protocol | AIV1 Developer Preview 1 | Bitcoin regtest
+Copyright (c) 2026 KIKTOR, to the extent of rights held.
+
+The following paths are relative to the root of this distribution.
+
+MIT (LICENSES/MIT.txt)
+    .gitattributes
+    cpp/Makefile
+    cpp/bitcoin.hpp
+    cpp/bytes.hpp
+    cpp/reader.cpp
+    cpp/registry.hpp
+    cpp/replay.sh
+    cpp/unit.cpp
+    cpp/verify.mjs
+
+CC BY 4.0 (LICENSES/CC-BY-4.0.txt)
+    README.md
+    README_RU.md
+    SPECIFICATION.md
+    cpp/README.md
+
+For attribution, credit KIKTOR, identify AIPLATFORM Protocol AIV1
+Developer Preview 1, retain the supplied copyright and license notices,
+link to https://creativecommons.org/licenses/by/4.0/ and identify changes.
+Use the source link when supplied and reasonably practicable.
+Code examples in the Markdown documents are also available under MIT.
+
+CC0 1.0 (LICENSES/CC0-1.0.txt)
+    cpp/pins.tsv
+    cpp/results.ndjson
+    vectors/*.hex
+    vectors/vectors.json
+    SHA256SUMS
+
+This dedication covers the contributor's rights, if any, in the supplied
+regtest data, selection, arrangement and expected outputs.
+
+This notice may be copied with the distribution. The accompanying license
+texts retain their own terms. No third-party software is bundled. GNU Make,
+the C++ toolchain, libsodium, Node.js, GnuPG and OS utilities are separate
+dependencies under their own terms. No rights in a private codebase or to
+represent a modified work as an official KIKTOR release are granted here.
+No license is required merely to follow a rule or use a fact to the extent
+it is not protected by applicable rights.
