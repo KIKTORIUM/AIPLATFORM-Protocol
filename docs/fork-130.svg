@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="224" viewBox="0 0 960 224" role="img" aria-labelledby="title desc">
+  <title id="title">polaris.ai · Bitcoin regtest · AIV1</title>
+  <desc id="desc">The histories share blocks 1 through 129. At height 130, block 2b125711c537 gives owner A and block 41d76d344cb7 gives owner B. Both records have revision 0. Identifiers are abbreviated.</desc>
+  <metadata>© 2026 KIKTOR · AIPLATFORM Protocol · CC BY 4.0</metadata>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".45">
+      <stop stop-color="#101732"/><stop offset=".68" stop-color="#0b1126"/><stop offset="1" stop-color="#141b39"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1" fill="#96a7f1" opacity=".18"/>
+    </pattern>
+    <linearGradient id="top"><stop stop-color="#8295fc"/><stop offset="1" stop-color="#ffb34e"/></linearGradient>
+    <linearGradient id="bottom"><stop stop-color="#8295fc"/><stop offset="1" stop-color="#59dbda"/></linearGradient>
+  </defs>
+  <rect width="960" height="224" rx="18" fill="url(#bg)"/>
+  <rect width="960" height="224" rx="18" fill="url(#dots)"/>
+  <g fill="none" stroke-width="3">
+    <path stroke="url(#top)" d="M242 112H277C317 112 313 63 354 63H390"/>
+    <path stroke="url(#bottom)" d="M242 112H277C317 112 313 161 354 161H390"/>
+    <path stroke="#ffb34e" d="M666 63H715l-8-8m8 8-8 8"/>
+    <path stroke="#59dbda" d="M666 161H715l-8-8m8 8-8 8"/>
+    <circle cx="277" cy="112" r="7" fill="#111835" stroke="#a8b5ff"/>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="26" y="54" width="216" height="116" rx="14" fill="#192449" stroke="#697dc5"/>
+    <rect x="373" y="26" width="294" height="74" rx="12" fill="#211e2a" stroke="#ac7841"/>
+    <rect x="373" y="124" width="294" height="74" rx="12" fill="#102637" stroke="#39878d"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="134" y="106" text-anchor="middle" fill="#fff" font-size="35" font-weight="700">polaris.ai</text>
+    <text x="134" y="141" text-anchor="middle" fill="#b5c6ff" font-size="23">#1 – 129</text>
+    <g font-size="25" font-weight="700">
+      <text x="391" y="72" fill="#ffc573">#130</text>
+      <text x="391" y="170" fill="#66e2dc">#130</text>
+    </g>
+    <g font-size="26" text-anchor="middle" font-weight="700">
+      <circle cx="757" cy="63" r="23" fill="#ffc573"/><text x="757" y="72" fill="#13172a">A</text>
+      <circle cx="757" cy="161" r="23" fill="#66e2dc"/><text x="757" y="170" fill="#13172a">B</text>
+    </g>
+  </g>
+  <g font-family="Consolas, 'Liberation Mono', monospace" fill="#f2f5ff" font-size="23">
+    <text x="466" y="71">2b125711c537…</text>
+    <text x="466" y="169">41d76d344cb7…</text>
+    <text x="792" y="71">…e943d4b2</text>
+    <text x="792" y="169">…fec354a1</text>
+  </g>
+</svg>
