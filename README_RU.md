@@ -1,6 +1,6 @@
-# <img src="docs/aiplatform.png" width="50" height="50" align="absmiddle" alt=""> AIPLATFORM Protocol
+# <img src="docs/aiplatform.png" width="50" height="50" align="absmiddle" alt=""> AIPLATFORM Protocol · Bitcoin L1
 
-**Bitcoin L1** · **Regtest** · AIV1 Developer Preview 1 · C++17
+**Regtest** · AIV1 Developer Preview 1 · C++17
 
 [English](README.md) · [Подписанный выпуск](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/tag/aiv1-developer-preview-1) · [Быстрый старт](#1-проверка-загрузки) · [Спецификация](SPECIFICATION.md) · [Команды клиента](cpp/README.md) · [AIplatform.id](https://aiplatform.id/)
 
