@@ -1,4 +1,4 @@
-# <img src="docs/aiplatform.png" width="50" height="50" align="absmiddle" alt=""> AIPLATFORM Protocol · Bitcoin L1
+# <a href="https://aiplatform.id/"><img src="docs/aiplatform.png" width="50" height="50" align="absmiddle" alt="AIplatform.id"></a> AIPLATFORM Protocol · Bitcoin L1
 
 **Regtest** · AIV1 Developer Preview 1 · C++17
 
