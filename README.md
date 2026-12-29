@@ -1,4 +1,4 @@
-# AIPLATFORM Protocol · Bitcoin L1
+# AIPLATFORM Protocol (Bitcoin L1)
 
 **AIV1 Developer Preview 1** · Bitcoin regtest only · Read-only · C++17
 
@@ -6,7 +6,7 @@
 
 **Verify name ownership directly from Bitcoin blocks.** Replay seven test histories offline to see which public key owned `polaris.ai` at a given block and how transfers changed the record. The C++ reader starts with an empty registry. You need no wallet, website, API, Bitcoin node or prebuilt index.
 
-![Two histories for polaris.ai share blocks 1–129. At height 130 one assigns the name to key A and the other to key B.](docs/fork-130.svg)
+![Two histories for polaris.ai share blocks 1 through 129. At height 130 one assigns the name to key A and the other to key B.](docs/fork-130.svg)
 
 **Why the block hash matters.** At height 129, `polaris.ai` is unregistered. At height 130, both branches show revision 0, yet the owners differ. Match the full block hash before displaying an owner. The diagram shortens hashes and public keys for readability.
 
@@ -23,8 +23,8 @@ The signature covers the attached ZIP exactly. GitHub's automatic source archive
 <details>
 <summary>ZIP checksum and release key fingerprint</summary>
 
-- ZIP SHA-256 — `cc72de5b7fdbfd5d570ff4da1d3c02891d169b89ab808b0718b331d7c10274e8`
-- KIKTOR Protocol Releases — `838C AB5A B29F F4A2 88E4  0777 23E1 314E 5DEF 34AE`
+- ZIP SHA-256: `cc72de5b7fdbfd5d570ff4da1d3c02891d169b89ab808b0718b331d7c10274e8`
+- KIKTOR Protocol Releases: `838C AB5A B29F F4A2 88E4  0777 23E1 314E 5DEF 34AE`
 
 </details>
 
@@ -49,7 +49,7 @@ Require a valid signature from the confirmed key or its authorized signing subke
 
 Extract the verified ZIP to a new directory. Open a terminal next to `SHA256SUMS` as an ordinary user.
 
-**Build requirements** — Linux x86-64, GNU Make, g++ with C++17, a POSIX shell, coreutils and `libsodium.so.23`. If your development package uses `-lsodium`, run `make -s -C cpp clean` first and add `SODIUM=-lsodium` to the build commands. No packages are installed by the scripts.
+**Build requirements:** Linux x86-64, GNU Make, g++ with C++17, a POSIX shell, coreutils and `libsodium.so.23`. If your development package uses `-lsodium`, run `make -s -C cpp clean` first and add `SODIUM=-lsodium` to the build commands. No packages are installed by the scripts.
 
 ```sh
 set -eu
