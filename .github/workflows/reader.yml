@@ -1,0 +1,33 @@
+name: Verify AIV1 reader
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regtest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the requested revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check file integrity
+        run: sha256sum --check --strict --quiet SHA256SUMS
+      - name: Prepare the regtest reader
+        run: |
+          node -e "if (Number(process.versions.node.split('.')[0]) < 20) process.exit(1)"
+          if [ ! -r /usr/lib/x86_64-linux-gnu/libsodium.so.23 ]; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y libsodium23
+          fi
+      - name: Reproduce the seven histories and test invalid inputs
+        run: |
+          make -s -C cpp lookup
+          make -s -C cpp check
+          make -s -C cpp clean
+          sha256sum --check --strict --quiet SHA256SUMS

@@ -5,6 +5,7 @@ The following paths are relative to the root of this distribution.
 
 MIT (LICENSES/MIT.txt)
     .gitattributes
+    .github/workflows/reader.yml
     cpp/Makefile
     cpp/bitcoin.hpp
     cpp/bytes.hpp
@@ -15,7 +16,9 @@ MIT (LICENSES/MIT.txt)
     cpp/verify.mjs
 
 CC BY 4.0 (LICENSES/CC-BY-4.0.txt)
+    CONTRIBUTING.md
     README.md
+    SECURITY.md
     README_RU.md
     SPECIFICATION.md
     cpp/README.md
@@ -36,6 +39,13 @@ CC0 1.0 (LICENSES/CC0-1.0.txt)
 
 This dedication covers the contributor's rights, if any, in the supplied
 regtest data, selection, arrangement and expected outputs.
+
+Brand artwork
+    docs/aiplatform.png
+
+The AIPLATFORM logo and branded header are excluded from MIT, CC BY 4.0
+and CC0 above. This notice grants no separate license to the artwork.
+The reader, documentation and test data can be used without the image.
 
 This notice may be copied with the distribution. The accompanying license
 texts retain their own terms. No third-party software is bundled. GNU Make,

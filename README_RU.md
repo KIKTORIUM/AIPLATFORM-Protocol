@@ -1,46 +1,48 @@
-# AIPLATFORM Protocol (Bitcoin L1)
+![AIPLATFORM Protocol для Bitcoin L1, regtest](docs/aiplatform.png)
 
-**AIV1 Developer Preview 1** · Только Bitcoin regtest · Только чтение · C++17
+[English](README.md) · [Подписанный выпуск](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/tag/aiv1-developer-preview-1) · [Быстрый старт](#1-проверка-загрузки) · [Спецификация](SPECIFICATION.md) · [Команды клиента](cpp/README.md) · [AIplatform.id](https://aiplatform.id/)
 
-[Подписанный выпуск](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/tag/aiv1-developer-preview-1) · [Быстрый старт](#1-проверка-загрузки) · [Спецификация](SPECIFICATION.md) · [Команды клиента](cpp/README.md) · [English](README.md)
+# AIV1 Developer Preview 1
 
-**Узнайте, какому ключу принадлежало имя на конкретном блоке Bitcoin.** Правила AIV1 позволяют восстановить историю регистраций и передач по транзакциям. Клиент начинает с пустого реестра и воспроизводит семь тестовых историй локально. Для этого не нужны кошелёк, сайт, API, узел Bitcoin или готовый индекс.
+**AIPLATFORM Protocol** определяет, как установить владельца имени по транзакциям Bitcoin L1. Клиент на C++17 воспроизводит семь тестовых историй Bitcoin regtest локально. Для этого не нужны кошелёк, узел Bitcoin, сайт, API или готовый индекс.
 
-![Две истории polaris.ai совпадают до блока 129. На высоте 130 в одной ветке имя получает ключ A, а в другой ключ B.](docs/fork-130.svg)
+**Кому принадлежало имя `polaris.ai` на высоте 138?** В истории `final` ключ владельца заканчивается на **`fec354a1`**, ревизия **2**. Для проверки сравните [полные значения](#2-определение-владельца). По одному окончанию ключа определить владельца нельзя.
 
-**Почему важен хеш блока?** На высоте 129 имя `polaris.ai` ещё не зарегистрировано. На высоте 130 обе ветки показывают ревизию 0, а владельцы у них разные. Перед показом владельца сверяйте полный хеш блока. На схеме хеши и публичные ключи сокращены.
-
-Выпуск предназначен для чтения тестовых историй. С его помощью нельзя зарегистрировать, передать или продать имя. Подключения к основной сети Bitcoin нет. Экспериментальная зона `.ai` не даёт прав в DNS.
+**Только чтение · Только Bitcoin regtest.** В этой версии нельзя зарегистрировать, передать или продать имя. Профиль не даёт прав на домены `.ai` в DNS. Подключения к основной сети Bitcoin нет.
 
 ## 1. Проверка загрузки
 
-Сохраните все три файла из [Developer Preview 1](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/tag/aiv1-developer-preview-1) в одну папку.
+Сохраните три [файла выпуска](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/tag/aiv1-developer-preview-1) в одну папку. Откройте в ней терминал Linux x86-64 с GnuPG и GNU coreutils. В Windows выполняйте команды в среде Linux, например в Ubuntu через WSL 2.
 
 **[Подписанный ZIP](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/download/aiv1-developer-preview-1/AIPLATFORM-AIV1-Developer-Preview-1.zip)** · [Отдельная подпись](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/download/aiv1-developer-preview-1/AIPLATFORM-AIV1-Developer-Preview-1.zip.asc) · [Открытый ключ](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/download/aiv1-developer-preview-1/KIKTOR-release-public.asc)
 
-Подпись относится только к приложенному ZIP. Она не распространяется на автоматические архивы GitHub и обновления ветки `main`. Используйте файл `SHA256SUMS` из той же копии, которую проверяете.
-
-<details>
-<summary>Контрольная сумма ZIP и отпечаток ключа</summary>
-
-- SHA-256 архива: `cc72de5b7fdbfd5d570ff4da1d3c02891d169b89ab808b0718b331d7c10274e8`
-- KIKTOR Protocol Releases: `838C AB5A B29F F4A2 88E4  0777 23E1 314E 5DEF 34AE`
-
-</details>
-
-До распаковки узнайте полный отпечаток ключа KIKTOR по независимому каналу. Одной этой страницы для подтверждения ключа недостаточно. В Linux с установленным GnuPG откройте терминал в папке загрузки.
+Подпись относится только к приложенному ZIP. Она не распространяется на автоматические архивы GitHub и обновления ветки `main`. Берите файл `SHA256SUMS` из той же копии, которую проверяете.
 
 ```sh
 set -eu
+zip=AIPLATFORM-AIV1-Developer-Preview-1.zip
+sha=cc72de5b7fdbfd5d570ff4da1d3c02891d169b89ab808b0718b331d7c10274e8
+printf '%s  %s\n' "$sha" "$zip" | sha256sum --check --strict
 keyring=$(mktemp -d)
-gpg --homedir "$keyring" --no-options --batch --show-keys --fingerprint KIKTOR-release-public.asc
+gpg --homedir "$keyring" --no-options --batch \
+    --show-keys --fingerprint KIKTOR-release-public.asc
 ```
 
-Убедитесь, что показан один открытый сертификат и весь отпечаток совпал с независимо подтверждённым. Только после этого продолжайте в том же терминале.
+Убедитесь, что показан один открытый сертификат. Сверьте весь отпечаток по независимому каналу KIKTOR. Одной этой страницы для подтверждения ключа недостаточно.
+
+**KIKTOR Protocol Releases**
+
+`838C AB5A B29F F4A2 88E4  0777 23E1 314E 5DEF 34AE`
+
+Если контрольная сумма и отпечаток совпали, продолжайте в том же терминале.
 
 ```sh
-gpg --homedir "$keyring" --no-options --batch --dearmor --output "$keyring/release.gpg" KIKTOR-release-public.asc
-gpg --homedir "$keyring" --no-options --batch --no-default-keyring --keyring "$keyring/release.gpg" --no-auto-key-retrieve --verify AIPLATFORM-AIV1-Developer-Preview-1.zip.asc AIPLATFORM-AIV1-Developer-Preview-1.zip
+gpg --homedir "$keyring" --no-options --batch \
+    --dearmor --output "$keyring/release.gpg" \
+    KIKTOR-release-public.asc
+gpg --homedir "$keyring" --no-options --batch \
+    --no-default-keyring --keyring "$keyring/release.gpg" \
+    --no-auto-key-retrieve --verify "$zip.asc" "$zip"
 ```
 
 Проверьте подпись, её автора, сроки действия и сведения об отзыве. Подпись должна принадлежать подтверждённому ключу или его подключу для подписи. При ошибке или нехватке данных остановитесь. Ключ KIKTOR подтверждает происхождение выпуска и не даёт власти над именами.
@@ -73,7 +75,7 @@ make -s -C cpp lookup
 ```
 
 <details>
-<summary>Полные значения для итоговой проверки</summary>
+<summary>Полный хеш блока, ключ владельца и состояние</summary>
 
 ```text
 hash
@@ -93,11 +95,15 @@ state
 
 ## 3. Смена ветки и передача имени
 
+![Две истории polaris.ai совпадают до блока 129. На высоте 130 в одной ветке имя получает ключ A, а в другой ключ B.](docs/fork-130.svg)
+
+На высоте 129 имя ещё не зарегистрировано. На высоте 130 обе ветки показывают ревизию 0, но ключи владельцев различаются. На схеме взяты первые 130 блоков из файла `b`. В таблице приведён результат для всего файла из 132 блоков. На схеме ключи и хеши сокращены. Всегда сверяйте полный хеш блока.
+
 ```sh
 make -s -C cpp replay
 ```
 
-Для каждой строки клиент заново восстанавливает реестр. У историй есть общие блоки и альтернативные ветки. Обрабатывайте файлы по отдельности. Буквы **A** и **B** обозначают два публичных ключа из первых двух ответов.
+Для каждой строки клиент заново восстанавливает реестр. У историй есть общие блоки и альтернативные ветки. Обрабатывайте файлы по отдельности. Буквы **A** и **B** обозначают ключи владельцев из историй `a` и `b`.
 
 | История | Высота | Ключ | Ревизия | Что произошло |
 | --- | ---: | :---: | ---: | --- |
@@ -128,12 +134,16 @@ make -s -C cpp clean
 | --- | --- |
 | `OWNED_AT_BLOCK` | Ключ владельца и ревизию на проверенном блоке. |
 | `UNREGISTERED_AT_BLOCK` | На этом блоке записи нет. Заявка ещё может ожидать раскрытия. |
-| `UNKNOWN` | Ответа нет. Уберите прежнего владельца из результата и не объявляйте имя свободным. |
+| `UNKNOWN` | Код выхода 1, диагностика в stderr, stdout пуст. Скройте прежнего владельца и не объявляйте имя свободным. |
 
 Клиент проверяет структуру блоков, связь заголовков, корни деревьев Меркла и подписи AIV1. Bitcoin хранит историю транзакций. Правила AIV1 определяют владельца. Для выбора действующей ветки и полной проверки Bitcoin, включая скрипты и неизрасходованные выходы, нужен отдельный валидирующий узел. Исторический ответ не доказывает, кто сейчас контролирует ключ, и не устанавливает окончательность.
 
 Клиент на C++ работает отдельно от программы записи в реестр. У авторов был доступ к эталонным результатам. Совпадение на этих примерах подтверждает воспроизводимость. Независимая сертификация не заявлена.
 
----
+## Участие в проекте
+
+[Проверка совместимости и обратная связь](CONTRIBUTING.md) · [Безопасность](SECURITY.md)
+
+[AIplatform.id](https://aiplatform.id/) объединяет сервисы экосистемы. Для проверки истории имён портал не нужен.
 
 © 2026 KIKTOR · [Код · MIT](LICENSES/MIT.txt) · [Документация · CC BY 4.0](LICENSES/CC-BY-4.0.txt) · [Тестовые данные · CC0 1.0](LICENSES/CC0-1.0.txt) · [Карта лицензий](LICENSE)

@@ -1,49 +1,51 @@
-# AIPLATFORM Protocol (Bitcoin L1)
+![AIPLATFORM Protocol for Bitcoin L1, regtest](docs/aiplatform.png)
 
-**AIV1 Developer Preview 1** · Bitcoin regtest only · Read-only · C++17
+[Русский](README_RU.md) · [Signed release](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/tag/aiv1-developer-preview-1) · [Quick start](#1-verify-the-download) · [Specification](SPECIFICATION.md) · [Reader CLI](cpp/README.md) · [AIplatform.id](https://aiplatform.id/)
 
-[Signed release](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/tag/aiv1-developer-preview-1) · [Quick start](#1-verify-the-download) · [Specification](SPECIFICATION.md) · [Reader CLI](cpp/README.md) · [Русский](README_RU.md)
+# AIV1 Developer Preview 1
 
-**Verify name ownership directly from Bitcoin blocks.** Replay seven test histories offline to see which public key owned `polaris.ai` at a given block and how transfers changed the record. The C++ reader starts with an empty registry. You need no wallet, website, API, Bitcoin node or prebuilt index.
+**AIPLATFORM Protocol** defines how to determine name ownership from Bitcoin L1 transactions. This C++17 reader replays seven Bitcoin regtest histories offline. No wallet, node, website, API or prebuilt index is required.
 
-![Two histories for polaris.ai share blocks 1 through 129. At height 130 one assigns the name to key A and the other to key B.](docs/fork-130.svg)
+**Who owned `polaris.ai` at block 138?** In the `final` history, the owner key ends in **`fec354a1`** at revision **2**. Use the [full identifiers](#2-reconstruct-the-owner) to verify your result. A key suffix alone cannot identify the owner.
 
-**Why the block hash matters.** At height 129, `polaris.ai` is unregistered. At height 130, both branches show revision 0, yet the owners differ. Match the full block hash before displaying an owner. The diagram shortens hashes and public keys for readability.
-
-This preview reads test histories only. It cannot register, transfer or sell names. The experimental `.ai` suffix grants no DNS rights. Mainnet is disabled.
+**Read-only · Bitcoin regtest only.** This preview cannot register, transfer or sell names. It grants no DNS rights to `.ai` and has no mainnet connection.
 
 ## 1. Verify the download
 
-Download all three files from [Developer Preview 1](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/tag/aiv1-developer-preview-1) into one directory.
+Save the three [release files](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/tag/aiv1-developer-preview-1) in one folder. On Linux x86-64, open a shell there with GnuPG and GNU coreutils available. On Windows, run these commands inside a Linux environment such as Ubuntu on WSL 2.
 
 **[Signed ZIP](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/download/aiv1-developer-preview-1/AIPLATFORM-AIV1-Developer-Preview-1.zip)** · [Detached signature](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/download/aiv1-developer-preview-1/AIPLATFORM-AIV1-Developer-Preview-1.zip.asc) · [Public key](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/download/aiv1-developer-preview-1/KIKTOR-release-public.asc)
 
-The signature covers the attached ZIP exactly. GitHub's automatic source archives and updates to `main` are outside that signature. Each copy has its own `SHA256SUMS`. Keep the files from each copy together.
-
-<details>
-<summary>ZIP checksum and release key fingerprint</summary>
-
-- ZIP SHA-256: `cc72de5b7fdbfd5d570ff4da1d3c02891d169b89ab808b0718b331d7c10274e8`
-- KIKTOR Protocol Releases: `838C AB5A B29F F4A2 88E4  0777 23E1 314E 5DEF 34AE`
-
-</details>
-
-Before extracting, confirm the complete fingerprint through an independent KIKTOR channel. This page alone cannot establish trust in a key. With GnuPG on Linux, run the following in the download directory.
+The signature covers the attached ZIP only. GitHub's automatic source archives and later changes to `main` are outside its scope. Always use the `SHA256SUMS` file from the same copy.
 
 ```sh
 set -eu
+zip=AIPLATFORM-AIV1-Developer-Preview-1.zip
+sha=cc72de5b7fdbfd5d570ff4da1d3c02891d169b89ab808b0718b331d7c10274e8
+printf '%s  %s\n' "$sha" "$zip" | sha256sum --check --strict
 keyring=$(mktemp -d)
-gpg --homedir "$keyring" --no-options --batch --show-keys --fingerprint KIKTOR-release-public.asc
+gpg --homedir "$keyring" --no-options --batch \
+    --show-keys --fingerprint KIKTOR-release-public.asc
 ```
 
-Stop unless you see exactly one public certificate and the full fingerprint matches the independently confirmed value. Continue in the same shell.
+Check for one public certificate and confirm the full fingerprint through an independent KIKTOR channel. This page alone cannot establish trust in the key.
+
+**KIKTOR Protocol Releases**
+
+`838C AB5A B29F F4A2 88E4  0777 23E1 314E 5DEF 34AE`
+
+If the checksum and fingerprint match, continue in the same shell.
 
 ```sh
-gpg --homedir "$keyring" --no-options --batch --dearmor --output "$keyring/release.gpg" KIKTOR-release-public.asc
-gpg --homedir "$keyring" --no-options --batch --no-default-keyring --keyring "$keyring/release.gpg" --no-auto-key-retrieve --verify AIPLATFORM-AIV1-Developer-Preview-1.zip.asc AIPLATFORM-AIV1-Developer-Preview-1.zip
+gpg --homedir "$keyring" --no-options --batch \
+    --dearmor --output "$keyring/release.gpg" \
+    KIKTOR-release-public.asc
+gpg --homedir "$keyring" --no-options --batch \
+    --no-default-keyring --keyring "$keyring/release.gpg" \
+    --no-auto-key-retrieve --verify "$zip.asc" "$zip"
 ```
 
-Require a valid signature from the confirmed key or its authorized signing subkey. Check the signer, expiration and revocation status. Stop if anything is missing or unverifiable. The KIKTOR release key authenticates this distribution. It gives no authority over names.
+Require a valid signature by the confirmed key or its authorized signing subkey. Check the signer, expiration and revocation status. Stop if any check fails or is inconclusive. This key authenticates releases and gives no authority over names.
 
 ## 2. Reconstruct the owner
 
@@ -73,7 +75,7 @@ The checksum check is silent on success. The reader uses [the pinned target](cpp
 ```
 
 <details>
-<summary>Full identifiers for the final lookup</summary>
+<summary>Full block hash, owner key and state</summary>
 
 ```text
 hash
@@ -93,11 +95,15 @@ state
 
 ## 3. Compare forks and transfers
 
+![Two histories for polaris.ai share blocks 1 through 129. At height 130 one assigns the name to key A and the other to key B.](docs/fork-130.svg)
+
+At height 129, the name is unregistered. At height 130, both branches show revision 0 with different owners. The diagram uses the first 130 blocks of case `b`. Its table row covers all 132 blocks. Hashes and keys in the diagram are abbreviated. Always match the full block hash.
+
 ```sh
 make -s -C cpp replay
 ```
 
-Each row starts from an empty registry. The files share blocks and describe alternative histories. Read them separately. **A** and **B** stand for the complete public keys in the first two results.
+Each row starts from an empty registry. The files share blocks and describe alternative histories. Read them separately. **A** and **B** identify the owner keys from cases `a` and `b`.
 
 | Case | Height | Key | Revision | Observation |
 | --- | ---: | :---: | ---: | --- |
@@ -128,12 +134,16 @@ Expect 104 unit assertions, seven matching histories, an absence lookup and 16 n
 | --- | --- |
 | `OWNED_AT_BLOCK` | The owner key and revision at the verified block. |
 | `UNREGISTERED_AT_BLOCK` | No record at that block. A pending claim may exist. |
-| `UNKNOWN` | No answer. Clear the previous owner for this query and withhold any availability claim. |
+| `UNKNOWN` | Exit 1, diagnostic on stderr, empty stdout. Clear the previous owner and withhold any availability claim. |
 
 The reader checks block structure, hash links, commitments and AIV1 signatures. Bitcoin supplies transaction history. AIV1 defines the ownership rules. Live chain selection and full Bitcoin validation, including scripts and the UTXO set, require a separate validating node. Historical replay establishes neither current control of a key nor finality.
 
 The C++ reader runs separately from the registry writer. Its authors had access to reference data. Matching this corpus is a reproducibility check. No third-party certification is claimed.
 
----
+## Participate
+
+[Compare implementations and contribute](CONTRIBUTING.md) · [Report a security concern](SECURITY.md)
+
+[AIplatform.id](https://aiplatform.id/) is the ecosystem portal. The reader works independently of the portal.
 
 © 2026 KIKTOR · [Code · MIT](LICENSES/MIT.txt) · [Documentation · CC BY 4.0](LICENSES/CC-BY-4.0.txt) · [Test data · CC0 1.0](LICENSES/CC0-1.0.txt) · [License map](LICENSE)
