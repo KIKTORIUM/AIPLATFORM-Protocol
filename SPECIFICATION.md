@@ -85,11 +85,11 @@ Verify the derived `G` against section 2. Generation is always zero, including a
 
 Initialize the previous display ID to `btc0`. Process full raw blocks in consecutive height order, including blocks with no selected operations. Validate each block before applying its events.
 
-1. Read exactly 80 bytes of header. Compute its display ID as `reverse(HH(header))`. Its parent field at bytes 4–35 MUST equal the previous internal digest. Verify the requested ID wherever supplied, the height-120 pin and the final target. The closed capture uses fixed regtest bits `0x207fffff`, encoded as `ffff7f20`. The supplied reader also checks the displayed hash as an unsigned big-endian integer against `0x7fffff × 256^29`.
+1. Read exactly 80 bytes of header. Compute its display ID as `reverse(HH(header))`. Its parent field at bytes 4-35 MUST equal the previous internal digest. Verify the requested ID wherever supplied, the height-120 pin and the final target. The closed capture uses fixed regtest bits `0x207fffff`, encoded as `ffff7f20`. The supplied reader also checks the displayed hash as an unsigned big-endian integer against `0x7fffff × 256^29`.
 2. Decode the transaction count and transactions in order, consuming the block exactly. All Bitcoin CompactSize values MUST be minimal. A byte through 252 encodes itself. Prefixes `fd`, `fe` and `ff` carry unsigned little-endian integers of 2, 4 and 8 bytes, respectively, with minima 253, 65536 and 4294967296. Bound every length and count by the remaining input before allocating or reading. Require at least one transaction.
 3. Decode the four-byte version, optional witness marker and flag `00 01`, input count and inputs, output count and outputs, optional witness stacks, and four-byte locktime. Each input has a 36-byte outpoint, CompactSize-prefixed script and four-byte sequence. Each output has an eight-byte little-endian amount and CompactSize-prefixed script. A witness stack per input consists of a CompactSize item count and that many CompactSize-prefixed byte strings. Reject unknown witness flags and witness serialization with all stacks empty.
-4. Require nonempty inputs and outputs. Transaction 0 MUST be the sole coinbase, with exactly one null outpoint (32 zero bytes and index `ffffffff`) and a 2–100 byte script. Reject null outpoints elsewhere and repeated outpoints within a transaction. Each amount and the transaction output sum MUST be in `0..2100000000000000` satoshis. Block weight `3 × strippedSize + totalSize` MUST be at most 4000000. Both block sizes include the header and transaction count. Stripped serialization removes marker, flag and witness stacks.
-5. Compute the txid Merkle root from `HH(strippedTransaction)` in serialized order. Compare the internal root to header bytes 36–67. At each level reject equal actual siblings before duplicating the final child of an odd level. Hash each pair with `HH(left || right)`. A single leaf is its own root.
+4. Require nonempty inputs and outputs. Transaction 0 MUST be the sole coinbase, with exactly one null outpoint (32 zero bytes and index `ffffffff`) and a 2-100 byte script. Reject null outpoints elsewhere and repeated outpoints within a transaction. Each amount and the transaction output sum MUST be in `0..2100000000000000` satoshis. Block weight `3 × strippedSize + totalSize` MUST be at most 4000000. Both block sizes include the header and transaction count. Stripped serialization removes marker, flag and witness stacks.
+5. Compute the txid Merkle root from `HH(strippedTransaction)` in serialized order. Compare the internal root to header bytes 36-67. At each level reject equal actual siblings before duplicating the final child of an odd level. Hash each pair with `HH(left || right)`. A single leaf is its own root.
 6. For witness commitment verification use the highest-index coinbase output with script length at least 38 and prefix `6a24aa21a9ed`. When present, require the coinbase witness to contain exactly one 32-byte reserved value. Form the witness tree with a 32-zero-byte coinbase leaf and `HH(fullTransaction)` for all others. Verify the 32 bytes after the prefix equal `HH(witnessRoot || reservedValue)`. Any witness serialization without a commitment aborts the read.
 
 All transaction and output indexes are zero-based and retain their original positions. Never renumber filtered transactions.
@@ -100,11 +100,11 @@ Skip the coinbase. For each other transaction count **all** output scripts begin
 
 | n in bytes | pushLength |
 | --- | --- |
-| 6–75 | One byte containing n |
-| 76–255 | Byte `4c` then one byte containing n |
-| 256–1029 | Byte `4d` then n as a two-byte unsigned little-endian integer |
+| 6-75 | One byte containing n |
+| 76-255 | Byte `4c` then one byte containing n |
+| 256-1029 | Byte `4d` then n as a two-byte unsigned little-endian integer |
 
-Require `data = ASCII("AIV1") || type || body`, with a single byte type equal to 1, 2 or 3 and a body of 1–1024 bytes. Ignore the transaction on any selection failure, including other markers, unknown types, multiple data outputs or additional script bytes. Do not try another decoding context. A selected packet with invalid compact fields is handled as an application event.
+Require `data = ASCII("AIV1") || type || body`, with a single byte type equal to 1, 2 or 3 and a body of 1-1024 bytes. Ignore the transaction on any selection failure, including other markers, unknown types, multiple data outputs or additional script bytes. Do not try another decoding context. A selected packet with invalid compact fields is handled as an application event.
 
 ## 7. Compact packet and authorization
 
@@ -116,7 +116,7 @@ At heights below 121 every selected event returns `INACTIVE` before decoding. At
 | 2, reveal | actor 32, name L, secret 32, signature 64 | 128 + L |
 | 3, transfer | actor 32, name L, revision 8, recipient 32, signature 64 | 136 + L |
 
-**Step 1. Decode or return `WIRE`.** For a commit require exactly 132 body bytes. Only for a reveal or transfer, subtract the fixed width (128 or 136) to obtain L and read L bytes beginning at body offset 32. A name consists of 1–63 lowercase ASCII letters, digits or hyphens, with alphanumeric first and last bytes. Validate raw bytes. No high-bit masking, dot, namespace suffix, case folding or normalization is allowed. Reject invalid lengths, noncanonical labels and revisions above `2^53 − 1`. At an active height, a malformed length, label or oversized revision takes precedence over a key error. Unknown marker or type was already excluded at selection.
+**Step 1. Decode or return `WIRE`.** For a commit require exactly 132 body bytes. Only for a reveal or transfer, subtract the fixed width (128 or 136) to obtain L and read L bytes beginning at body offset 32. A name consists of 1-63 lowercase ASCII letters, digits or hyphens, with alphanumeric first and last bytes. Validate raw bytes. No high-bit masking, dot, namespace suffix, case folding or normalization is allowed. Reject invalid lengths, noncanonical labels and revisions above `2^53 − 1`. At an active height, a malformed length, label or oversized revision takes precedence over a key error. Unknown marker or type was already excluded at selection.
 
 Prepend the 12 bytes `302a300506032b6570032100` to each raw key to reconstruct a full 44-byte SPKI. Use the full SPKIs in all arrays, tables, comparisons and hashes. Reconstruct the following payload `p` and action tag.
 

@@ -1,8 +1,8 @@
-![AIPLATFORM Protocol for Bitcoin L1, regtest](docs/aiplatform.png)
+# <img src="docs/aiplatform.png" width="50" height="50" align="absmiddle" alt=""> AIPLATFORM Protocol
+
+**Bitcoin L1** · **Regtest** · AIV1 Developer Preview 1 · C++17
 
 [Русский](README_RU.md) · [Signed release](https://github.com/KIKTORIUM/AIPLATFORM-Protocol/releases/tag/aiv1-developer-preview-1) · [Quick start](#1-verify-the-download) · [Specification](SPECIFICATION.md) · [Reader CLI](cpp/README.md) · [AIplatform.id](https://aiplatform.id/)
-
-# AIV1 Developer Preview 1
 
 **AIPLATFORM Protocol** defines how to determine name ownership from Bitcoin L1 transactions. This C++17 reader replays seven Bitcoin regtest histories offline. No wallet, node, website, API or prebuilt index is required.
 
